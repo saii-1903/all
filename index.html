@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LifeSigns Dashboard</title>
+  <link rel="icon" href="{{ url_for('static', filename='lifesigns_logo.jpg') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, #f3e7fa 0%, #fbeffb 40%, #e3e6fa 100%);
+      color: #22223b;
+    }
+    .container {
+      background: rgba(255,255,255,0.85);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px 0 rgba(80, 80, 120, 0.08);
+      padding: 2rem 2.5rem 2.5rem 2.5rem;
+    }
+    table {
+      background: rgba(243, 231, 250, 0.95);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      vertical-align: middle;
+      text-align: center;
+      color: #22223b;
+    }
+    thead {
+      background: linear-gradient(90deg, #e3e6fa 0%, #fbeffb 100%);
+    }
+    .logo {
+      height: 48px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 2px 8px #e3e6fa);
+    }
+    h4 {
+      color: #6c63ff;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  </style>
+  <meta http-equiv="refresh" content="5"> </head>
+<body>
+<div class="container mt-4">
+  <div class="text-center">
+    <img src="{{ url_for('static', filename='lifesigns_logo.jpg') }}" class="logo" alt="Logo">
+    <h4>Vital Monitoring Dashboard</h4>
+  </div>
+  <table class="table table-bordered table-hover table-dark">
+    <thead class="table-secondary text-dark">
+      <tr>
+        <th>Timestamp</th>
+        <th>Device ID</th>
+        <th>Patient</th>
+        <th>Ref BP</th>
+        <th>SPO2</th>
+        <th>BPM</th>
+        <th>Computed BP</th>
+        <th>LS Computed BP</th>
+        <th>LS Hb</th>
+        <th>LS Glucose</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% if results and results|length > 0 %}
+      {% for r in results %}
+      <tr>
+        <td>{{ r.timestamp }}</td>
+        <td>{{ r.device }}</td>
+        <td>{{ r.patient }}</td>
+        <td>{{ r.ref_bp }}</td>
+        <td>{{ r.spo2 }}</td>
+        <td>{{ r.bpm }}</td>
+        <td>{{ r.computed_bp }}</td>
+        <td>{{ r.ls_computed_bp }}</td>
+        <td>{{ r.ls_hb }}</td>
+        <td>{{ r.ls_glucose }}</td>
+      </tr>
+      {% endfor %}
+    {% else %}
+      <tr><td colspan="10" class="text-center">No data yet. Send JSON to the API to populate.</td></tr>
+    {% endif %}
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

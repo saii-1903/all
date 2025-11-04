@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Saved Uploads</title>
+    <style>
+      body { font-family: Arial, sans-serif; background:#f7f7f7; color:#222; padding:20px }
+      table { width:100%; border-collapse:collapse; background:white }
+      th, td { padding:10px; border-bottom:1px solid #eee }
+      a.button { background:#007bff; color:white; padding:6px 10px; text-decoration:none; border-radius:4px }
+    </style>
+  </head>
+  <body>
+    <h1>Saved Uploads</h1>
+    {% if files %}
+    <table>
+      <thead><tr><th>Filename</th><th>Size (bytes)</th><th></th></tr></thead>
+      <tbody>
+        {% for f in files %}
+        <tr>
+          <td>{{ f.name }}</td>
+          <td>{{ f.size }}</td>
+          <td><a class="button" href="/downloads/{{ f.name }}">Download</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No uploads saved yet. Trigger an upload from the dashboard to populate this list.</p>
+    {% endif %}
+  </body>
+</html>
